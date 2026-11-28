@@ -33,6 +33,29 @@
 <script type="application/ld+json">{{ $service | jsonify | safeJS }}</script>
 <script type="application/ld+json">{{ $faqPage | jsonify | safeJS }}</script>
 {{- end }}
+{{- if eq .RelPermalink "/work/" }}
+{{- $service := dict
+  "@context" "https://schema.org"
+  "@type" "Service"
+  "name" "Documentation for developer products"
+  "serviceType" "Developer documentation: docs sites, API references, migrations, docs-as-code and agent-readable content"
+  "url" "https://stefanmiko.com/work/"
+  "description" "Documentation for developer products: docs site and information architecture, API reference from OpenAPI, migrations from GitBook, ReadMe, Docusaurus or Mintlify, docs-as-code checks, and documentation for AI agents. Currently docs.orq.ai for Orq.ai."
+  "provider" (dict "@type" "Person" "name" "Stefan Mikolajczyk" "url" "https://stefanmiko.com/")
+  "areaServed" "Worldwide"
+  "knowsAbout" (slice "developer documentation" "API documentation" "OpenAPI" "information architecture" "Mintlify" "docs as code" "docs migration" "llms.txt")
+  "hasOfferCatalog" (dict
+    "@type" "OfferCatalog"
+    "name" "Engagements"
+    "itemListElement" (slice
+      (dict "@type" "Offer" "name" "Documentation audit" "description" "Support tickets, broken links, OpenAPI diff and quickstart review, delivered as a prioritised fix list. One to two weeks.")
+      (dict "@type" "Offer" "name" "Documentation migration" "description" "Platform move with URL map, redirects, anchor preservation and side-by-side cutover. Three to six weeks.")
+      (dict "@type" "Offer" "name" "Documentation retainer" "description" "I own a product area, write with your engineers and keep the reference in sync with releases. Monthly.")
+    )
+  )
+}}
+<script type="application/ld+json">{{ $service | jsonify | safeJS }}</script>
+{{- end }}
 {{ with .Params.script }}
   {{ $js := resources.Get . | minify }}
   <script src="{{ $js.RelPermalink }}"></script>
@@ -140,7 +163,7 @@ body {
   overflow-x: hidden !important;
 }
 
-content img:not(.tl-logo):not(.entry-image) {
+content img:not(.work-logo):not(.entry-image) {
   display: block;
   width: 100vw;
   max-width: 100vw;
@@ -229,7 +252,7 @@ header .title:hover h1 {
 .media-item,
 .entry-image,
 .photo-entry img,
-content img:not(.tl-logo):not(.entry-image) {
+content img:not(.work-logo):not(.entry-image) {
   position: relative;
   z-index: 10000;
 }
@@ -336,158 +359,104 @@ header nav a::before {
 }
 .cat-tag:hover { opacity: 1; }
 
-/* ── Work page: vertical scroll timeline ────────────── */
+/* ── Work page ──────────────────────────────────────── */
 
-.work-section-title { display: none; }
-
-.v-timeline {
-  --spine: 0.6rem;          /* single source of truth */
-  --pad: 2rem;
-  position: relative;
-  padding-left: var(--pad);
-  margin: 1.5rem 0 3rem;
+.work-intro {
+  margin: 1.4rem 0 0.6rem;
 }
 
-/* Spine */
-.v-timeline::before {
+.work-intro p + p {
+  margin-top: 0.9em;
+}
+
+content:has(.work-intro) p {
+  line-height: 1.6;
+}
+
+.work-section {
+  font-size: 0.72em;
+  color: #D7DFE0;
+  margin: 3rem 0 0.6rem;
+}
+
+.work-section + .work-group {
+  margin-top: 1.2rem;
+}
+
+/* Client logos: icon with name beneath */
+content:has(.work-intro) {
+  display: block;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Group label with a hairline running right */
+.work-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 2.4rem 0 1.4rem;
+  font-size: 0.55em;
+  letter-spacing: 0.14em;
+  color: #8EA2A4;
+}
+
+.work-group::after {
   content: '';
-  position: absolute;
-  left: var(--spine);
-  top: 0;
-  bottom: 0;
-  width: 1px;
+  flex: 1;
+  height: 1px;
   background: rgba(215,223,224,0.12);
 }
 
-/* TODAY marker */
-.tl-now {
-  position: relative;
-  font-size: 0.65em;
-  letter-spacing: 0.14em;
-  text-transform: none;
-  color: #8EA2A4;
-  margin-bottom: 1.8rem;
-}
-/* 10px dot — center on spine: spine - pad - 5px */
-.tl-now::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--spine) - var(--pad) - 5px);
-  top: 50%;
-  transform: translateY(-50%);
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(215,223,224,0.65);
-}
-
-/* Year divider — out of flow, rotated left of spine */
-.tl-year {
-  position: relative;
-  height: 0;
-  overflow: visible;
-  margin: 2.5rem 0 0;
-  border: none;
-  padding: 0;
-}
-.tl-year::before {
-  content: attr(data-year);
-  position: absolute;
-  left: calc(var(--spine) - var(--pad) - 1.8rem);
-  top: 0;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: 0.58em;
-  letter-spacing: 0.1em;
-  color: #8EA2A4;
-  white-space: nowrap;
-}
-
-/* Section label (Corporate / Education) */
-.tl-section {
-  font-size: 0.6em;
-  letter-spacing: 0.16em;
-  text-transform: none;
-  color: #8EA2A4;
-  margin: 3rem 0 1.2rem;
-  border-bottom: none;
-  padding-bottom: 0.3rem;
-}
-
-/* Entry */
-.tl-entry {
-  position: relative;
-  margin-bottom: 1.8rem;
-}
-
-/* 8px dot — center on spine: spine - pad - 4px */
-.tl-entry::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--spine) - var(--pad) - 4px);
-  top: 0.48em;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1px solid rgba(215,223,224,0.3);
-  background: #3A494A;
-  box-sizing: border-box;
-}
-
-/* Filled accent dot for ongoing */
-.tl-entry.ongoing::before {
-  background: #D4AEAB;
-  border-color: #D4AEAB;
-}
-
-.tl-header {
+.work-clients {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.2rem 1.2rem;
+}
+
+.work-clients a {
+  display: flex;
+  flex: 0 0 132px;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  flex-wrap: nowrap;
+  gap: 0.6rem;
+  text-align: center;
 }
 
-.tl-logo {
-  width: 40px;
-  height: 40px;
+.work-clients span {
+  font-size: 0.6em;
+  letter-spacing: 0.04em;
+  color: #BECACC;
+  line-height: 1.2;
+}
+
+.work-clients img {
+  max-width: 100%;
+  height: 48px;
   object-fit: contain;
-  border-radius: 4px;
-  opacity: 0.85;
-  filter: grayscale(1);
-  flex-shrink: 0;
-  order: 99;
-  margin-left: auto;
+  opacity: 0.8;
+  transition: opacity 0.15s;
 }
 
-.tl-meta {
-  font-size: 0.78em;
-  color: #BECACC;
+.work-clients a:hover img {
+  opacity: 1;
 }
 
-.tl-desc {
-  font-size: 0.8em;
-  color: #BECACC;
-  line-height: 1.45;
-}
+@media (max-width: 600px) {
+  .work-clients {
+    gap: 1.8rem 0.6rem;
+  }
 
-/* Scroll-reveal animation */
-@keyframes tl-reveal {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@supports (animation-timeline: scroll()) {
-  .tl-entry {
-    animation: tl-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 28%;
+  .work-clients a {
+    flex: 0 0 96px;
   }
 }
 
 /* left-aligned rows: title, tags and date run together */
 .cat-title { flex: 0 1 auto !important; }
 .cat-more { margin-left: 0 !important; margin-right: auto !important; }
-.tl-logo { order: -1 !important; margin-left: 0 !important; margin-right: 0.5rem !important; }
-
 @media (max-width: 900px) {
   body { padding-right: clamp(24px, 6vw, 96px) !important; }
   header { margin-right: 0 !important; }
