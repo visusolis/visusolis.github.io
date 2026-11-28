@@ -1,0 +1,16 @@
+# Stefan Mikolajczyk
+
+> Technical writer and documentation engineer. I build and maintain developer documentation on Mintlify, including docs.orq.ai. Founder of Visusolis, a small documentation and engineering studio.
+
+## Key pages
+
+- [Mintlify documentation expert](https://stefanmiko.com/mintlify/): services for Mintlify sites — structure, MDX components, OpenAPI references, migrations from GitBook/ReadMe/Docusaurus, CI accuracy checks.
+- [Documentation for developer products](https://stefanmiko.com/work/): documentation consultant for startups and scaleups. Docs sites and information architecture, API reference from OpenAPI, migrations from GitBook/ReadMe/Docusaurus/Mintlify, docs-as-code checks, documentation for AI agents. Clients include Orq.ai, Returnless, Qovery, WeTransfer, OVHcloud. Currently docs.orq.ai.
+- [Posts](https://stefanmiko.com/w/): writing on documentation, engineering and other things.
+- [Software](https://stefanmiko.com/apps/): small macOS tools.
+
+## Contact
+
+- Email: hey@stefanmiko.com
+- LinkedIn: https://www.linkedin.com/in/stefan-mikolajczyk/
+- GitHub: https://github.com/snmkl
