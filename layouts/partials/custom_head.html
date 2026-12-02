@@ -12,27 +12,6 @@
   "knowsAbout" (slice "Mintlify" "technical writing" "developer documentation" "API documentation" "MDX" "OpenAPI")
 }}
 <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
-{{- if eq .RelPermalink "/mintlify/" }}
-{{- $service := dict
-  "@context" "https://schema.org"
-  "@type" "Service"
-  "name" "Mintlify documentation services"
-  "serviceType" "Mintlify documentation implementation and migration"
-  "url" "https://stefanmiko.com/mintlify/"
-  "description" "Mintlify documentation implementation: docs.json information architecture, MDX, OpenAPI references, migrations and CI checks. Currently docs.orq.ai."
-  "provider" (dict "@type" "Person" "name" "Stefan Mikolajczyk" "url" "https://stefanmiko.com/")
-  "areaServed" "Worldwide"
-}}
-{{- $faq := slice
-  (dict "@type" "Question" "name" "Do you write the documentation or only set up the structure?" "acceptedAnswer" (dict "@type" "Answer" "text" "Both. I can build the site and hand over a writing system with a style guide, or own the writing for a product area and work with your engineers directly."))
-  (dict "@type" "Question" "name" "Can you migrate our existing docs to Mintlify?" "acceptedAnswer" (dict "@type" "Answer" "text" "Yes, from GitBook, ReadMe, Docusaurus, MkDocs or a custom static site. The plan covers a page-level URL map, redirects, preserved anchors and a side-by-side cutover."))
-  (dict "@type" "Question" "name" "Do you work with OpenAPI?" "acceptedAnswer" (dict "@type" "Answer" "text" "Yes. I treat the specification as the source of truth for the API reference and the playground, and fix the spec instead of post-processing the generated pages."))
-  (dict "@type" "Question" "name" "How do engagements start?" "acceptedAnswer" (dict "@type" "Answer" "text" "A short call, then a written scope with a fixed price for audits and migrations, or a monthly retainer. Audits usually run one to two weeks; migrations three to six."))
-}}
-{{- $faqPage := dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $faq }}
-<script type="application/ld+json">{{ $service | jsonify | safeJS }}</script>
-<script type="application/ld+json">{{ $faqPage | jsonify | safeJS }}</script>
-{{- end }}
 {{- if eq .RelPermalink "/work/" }}
 {{- $service := dict
   "@context" "https://schema.org"
