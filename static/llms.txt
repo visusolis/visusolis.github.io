@@ -41,8 +41,7 @@ My corporate roles were engineering and management, not documentation. Ten years
 
 ## Key pages
 
-- [Mintlify documentation expert](https://stefanmiko.com/mintlify/): services in detail, first-week audit, engagement FAQ.
-- [Work and client history](https://stefanmiko.com/work/): clients, systems, engagement types, contact.
+- [Work and client history](https://stefanmiko.com/work/): Mintlify and documentation consulting for scaleups, clients, engagement types, contact.
 - [How I got here](https://stefanmiko.com/w/whatsacareer/): the longer story from engineering to documentation.
 - [Posts](https://stefanmiko.com/w/): writing on documentation, engineering and other things.
 
