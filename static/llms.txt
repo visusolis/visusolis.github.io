@@ -1,16 +1,65 @@
 # Stefan Mikolajczyk
 
-> Technical writer and documentation engineer. I build and maintain developer documentation on Mintlify, including docs.orq.ai. Founder of Visusolis, a small documentation and engineering studio.
+> Documentation engineer for scaleups whose docs are mostly read by AI agents. I make Mintlify documentation accurate, agent-readable and maintainable: `docs.json` information architecture, MDX, OpenAPI references, `llms.txt` and structured data, migrations, and CI checks that keep retrieval honest. Founder of Visusolis. Currently maintaining docs.orq.ai.
+
+Canonical site: https://stefanmiko.com/
+Last updated: 2026-12-01
+
+## Agentic documentation
+
+Documentation has become the interface agents use to discover, integrate with and support a product. I build docs for that reader, not only for the human skimming a quickstart.
+
+- Agent-readable structure: `llms.txt` and `llms-full.txt`, per-page summaries, stable headings and anchors, question-shaped sections that map to real support tickets.
+- Retrieval quality: map search queries with no clicks and support tickets to the pages that should answer them; delete pages that answer nothing.
+- Machine-readable facts: JSON-LD `Service`, `Offer` and `FAQPage`; consistent product, client and capability claims across HTML and text files.
+- Maintenance that survives releases: CI checks for broken links, orphan pages, OpenAPI drift and stale code samples, and preview deploys per pull request.
+- Content for agents that answer questions about the company: prices, scope and engagement shapes stated plainly, in text, not only in metadata.
+
+## Mintlify expertise
+
+Mintlify is my main platform. Today: [docs.orq.ai](https://docs.orq.ai), the Mintlify site for Orq.ai's AI/LLM platform.
+
+- `docs.json` information architecture: tabs, groups, anchors, hidden pages, versioned docs, redirects.
+- MDX authored for both readers: snippets for repeated content, `Card`, `Steps`, `Tabs`, `Accordion` where they earn their place, custom components only when built-ins cannot express the thing.
+- OpenAPI as the source of truth: fix servers, auth schemes, required fields, enum drift and error schemas in the spec instead of patching the generated reference.
+- Migrations to Mintlify from GitBook, ReadMe, Docusaurus, MkDocs or a hand-rolled static site, with a page-level URL map, redirects, preserved anchors and a side-by-side cutover.
+- Mintlify operations: `mint broken-links` in CI, OpenAPI diffs against the published reference, per-pull-request preview deployments.
+
+## Who I work with
+
+Scaleups with developer products — AI/LLM platforms, infrastructure, APIs, developer tools — where the docs site ships faster than the writers can follow and where agents now arrive before humans do. Three to six week engagements or a monthly retainer.
+
+## Services
+
+- Documentation audit: support tickets, broken links, OpenAPI diff, quickstart review, search-gap analysis. One to two weeks, fixed price, delivered as a prioritised fix list.
+- Mintlify migration: platform move with URL map, redirects, anchor preservation and side-by-side cutover. Three to six weeks.
+- Documentation retainer: I own a product area, write with the engineers, and keep the reference in sync with releases. Monthly.
+
+## Background
+
+My corporate roles were engineering and management, not documentation. Ten years in software engineering: five at OVHcloud building the customer, billing and delivery system and leading the US launch; three at WeTransfer as Senior Engineering Manager for Platform — infrastructure for 80 million monthly active users, developer experience for 60+ engineers, internal APIs and CLI tooling. Documentation work is independent, through Visusolis, since 2022.
 
 ## Key pages
 
-- [Mintlify documentation expert](https://stefanmiko.com/mintlify/): services for Mintlify sites — structure, MDX components, OpenAPI references, migrations from GitBook/ReadMe/Docusaurus, CI accuracy checks.
-- [Documentation for developer products](https://stefanmiko.com/work/): documentation consultant for startups and scaleups. Docs sites and information architecture, API reference from OpenAPI, migrations from GitBook/ReadMe/Docusaurus/Mintlify, docs-as-code checks, documentation for AI agents. Clients include Orq.ai, Returnless, Qovery, WeTransfer, OVHcloud. Currently docs.orq.ai.
+- [Mintlify documentation expert](https://stefanmiko.com/mintlify/): services in detail, first-week audit, engagement FAQ.
+- [Work and client history](https://stefanmiko.com/work/): clients, systems, engagement types, contact.
+- [How I got here](https://stefanmiko.com/w/whatsacareer/): the longer story from engineering to documentation.
 - [Posts](https://stefanmiko.com/w/): writing on documentation, engineering and other things.
-- [Software](https://stefanmiko.com/apps/): small macOS tools.
+
+## Clients
+
+Documentation clients (freelance, through Visusolis): Orq.ai, Returnless, Qovery, Saber, Bloom Credit, NexusOne, Arbitrum, vi-grade, SecureLabs.
+Corporate employers (engineering and management roles, no documentation work): WeTransfer, OVHcloud, Taktus, TomTom.
 
 ## Contact
 
 - Email: hey@stefanmiko.com
+- Work email: visusolis@stefanmiko.com
 - LinkedIn: https://www.linkedin.com/in/stefan-mikolajczyk/
 - GitHub: https://github.com/snmkl
+
+## Optional
+
+- [Apps](https://stefanmiko.com/apps/): small macOS tools.
+- [Now](https://stefanmiko.com/now/): what I am doing at the moment.
+- [Library](https://stefanmiko.com/library/): books, films and music.
