@@ -9,13 +9,13 @@ rss_exclude = true
 
 <div class="work-intro">
 
-Engineer first, writer second. I got into documentation after leaving corporate, where most of my job as an engineering manager was written communication and documentation was the part I wanted to keep doing.
+Engineer first, writer second. After leaving corporate and working independently, I got drawn to writing for tech companies. It started with documentation, white papers and blog posts.
 
-I stayed because the problem keeps growing. Documentation carries more of the product now: it answers pre-sales questions, absorbs support load, teaches integrations, and gets quoted by assistants. Keeping it good means running it as something live, with tickets, search queries and sales calls flowing back into the same pages, so it serves developers, buyers and agents at once. Docs sell, and they keep selling after the call.
+A few years later, documentation carries a product more than ever, and the way it is built today is a challenge I'm enjoying. It is a product as rigorous as companies want their customers' trust to be. Because it's mostly read by agents today, it has become a dynamic entry point for discovery, requests and feedback.
 
 </div>
 
-[the longer story of how I got here →](w/whatsacareer.md)
+[the longer story of how I got here (2025) →](w/whatsacareer.md)
 
 <div class="work-section">I've worked with</div>
 
@@ -44,6 +44,6 @@ I stayed because the problem keeps growing. Documentation carries more of the pr
 
 ---
 
-I'm always open for opportunities.
+I'm always open to opportunities.
 
 ### [Reach out for work](mailto:visusolis@stefanmiko.com)
