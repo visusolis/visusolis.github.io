@@ -283,10 +283,12 @@
   <p class="cat-heading cat-heading--link"><a href="/photos/">last photos ↓</a></p>
   <ul class="photo-grid">
     {{- range first 4 $photos -}}
+    {{- $photoTitle := .Title -}}
+    {{- $photoDate := .Date.Format "January 2006" -}}
     <li>
       <a class="photo-thumb" href="{{ .RelPermalink }}" aria-label="{{ .Title }}, {{ .Date.Format "Jan 06" }}">
         {{- with index .Params.images 0 -}}
-        <img src="{{ replace . ".webp" "-thumb.webp" }}" alt="" loading="lazy">
+        <img src="{{ replace . ".webp" "-thumb.webp" }}" alt="{{ $photoTitle }}, {{ $photoDate }} photo" loading="lazy">
         {{- end -}}
         <span class="thumb-name">
           <span class="thumb-title">{{ .Title }}</span>
@@ -304,12 +306,13 @@
   <p class="cat-heading cat-heading--link"><a href="/library/">last seen, heard, read... ↓</a></p>
   <ul class="media-row">
     {{- range first 8 $media -}}
+    {{- $mediaTitle := .Title -}}
     <li>
       <a class="media-item" href="/library/#review-{{ .File.ContentBaseName }}" aria-label="{{ .Title }}, {{ .Date.Format "Jan 06" }}">
         {{- with .Params.thumb -}}
-          <img src="{{ . }}" alt="" loading="lazy">
+          <img src="{{ . }}" alt="Cover of {{ $mediaTitle }}" loading="lazy">
         {{- else -}}
-          {{- with .Params.image -}}<img src="{{ . }}" alt="" loading="lazy">{{- end -}}
+          {{- with .Params.image -}}<img src="{{ . }}" alt="Cover of {{ $mediaTitle }}" loading="lazy">{{- end -}}
         {{- end -}}
         <span class="media-name">
           {{- $short := .Title | replaceRE " [(][0-9]{4}[)]$" "" | replaceRE " by .+$" "" -}}

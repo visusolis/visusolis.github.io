@@ -1,0 +1,37 @@
+{{- $strip := `<[^>]+>` -}}
+{{- $trim := `^\s+|\s+$` -}}
+{{ readFile "static/llms.txt" }}
+
+---
+
+# Full site text
+
+Last built: {{ now.Format "2006-01-02" }}
+
+## Home
+
+{{ site.Home.Content | replaceRE "</p>" "\n\n" | replaceRE $strip "" | htmlUnescape | replaceRE $trim "" }}
+
+## Work
+
+{{ with site.GetPage "/work" -}}
+URL: {{ .Permalink }}
+{{ .Content | replaceRE "</t[dh]>" " | " | replaceRE "</tr>" "\n" | replaceRE "</p>" "\n\n" | replaceRE "</h[1-6]>" "\n\n" | replaceRE $strip "" | htmlUnescape | replaceRE " \\| \\n" "\n" | replaceRE "(?m)^[ \t]+" "" | replaceRE "\n{3,}" "\n\n" | replaceRE $trim "" }}
+{{ end -}}
+{{ with site.GetPage "/apps" -}}
+## Software
+
+URL: {{ .Permalink }}
+{{ .Content | replaceRE "</p>" "\n\n" | replaceRE $strip "" | htmlUnescape | replaceRE $trim "" }}
+{{ end }}
+## Posts
+
+{{ range (where site.RegularPages "Section" "w").ByDate.Reverse -}}
+### {{ .Title }}
+
+URL: {{ .Permalink }}
+Date: {{ .Date.Format "2006-01-02" }}{{ with .Params.tags }} · Tags: {{ delimit . ", " }}{{ end }}
+
+{{ .Content | replaceRE "</p>" "\n\n" | replaceRE "</h[1-6]>" "\n\n" | replaceRE $strip "" | htmlUnescape | replaceRE $trim "" }}
+
+{{ end -}}

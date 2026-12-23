@@ -120,11 +120,12 @@
   <li class="shelf-year">{{ .Key }}</li>
   {{- range .Pages -}}
   <li id="review-{{ .File.ContentBaseName }}" class="cell">
-    <a class="shelf-item" href="#review-{{ .File.ContentBaseName }}" aria-label="{{ .Title }}, {{ .Date.Format "Jan 06" }}">
+    {{- $itemTitle := .Title -}}
+    <a class="shelf-item" href="#review-{{ .File.ContentBaseName }}" aria-label="{{ $itemTitle }}, {{ .Date.Format "Jan 06" }}">
       {{- with .Params.thumb -}}
-        <img src="{{ . }}" alt="" loading="lazy">
+        <img src="{{ . }}" alt="Cover of {{ $itemTitle }}" loading="lazy">
       {{- else -}}
-        {{- with .Params.image -}}<img src="{{ . }}" alt="" loading="lazy">{{- end -}}
+        {{- with .Params.image -}}<img src="{{ . }}" alt="Cover of {{ $itemTitle }}" loading="lazy">{{- end -}}
       {{- end -}}
       <span class="shelf-name">
         {{- $short := .Title | replaceRE " [(][0-9]{4}[)]$" "" | replaceRE " by .+$" "" -}}
@@ -138,9 +139,9 @@
       <div class="review-grid">
         <div class="review-art">
           {{- with .Params.thumb -}}
-            <img class="review-image" src="{{ . }}" alt="{{ $.Title }}">
+            <img class="review-image" src="{{ . }}" alt="Cover of {{ $itemTitle }}">
           {{- else -}}
-            {{- with .Params.image -}}<img class="review-image" src="{{ . }}" alt="{{ $.Title }}">{{- end -}}
+            {{- with .Params.image -}}<img class="review-image" src="{{ . }}" alt="Cover of {{ $itemTitle }}">{{- end -}}
           {{- end -}}
           <p class="review-meta">{{ .Date.Format "January 2006" }}</p>
           {{- with .Params.rating }}<p class="review-rating">{{ . }}</p>{{ end }}

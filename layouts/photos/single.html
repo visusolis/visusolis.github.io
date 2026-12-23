@@ -14,8 +14,8 @@
 <p class="entry-meta">{{ .Date.Format "January 2006" }}</p>
 
 <div class="photo-entry">
-  {{ range .Params.images }}
-  <img src="{{ . }}" alt="">
+  {{ range $i, $img := .Params.images }}
+  <img src="{{ $img }}" alt="{{ $.Title }} — photo {{ add $i 1 }}, {{ $.Date.Format "January 2006" }}">
   {{ end }}
 </div>
 

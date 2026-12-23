@@ -1,40 +1,96 @@
 <link rel="canonical" href="{{ .Permalink }}">
+<link rel="alternate" type="text/plain" title="LLM-readable summary" href="{{ "llms.txt" | absURL }}">
+{{- $base := "https://stefanmiko.com" -}}
+{{- $personId := printf "%s/#person" $base -}}
+{{- $orgId := printf "%s/#visusolis" $base -}}
+{{- $websiteId := printf "%s/#website" $base -}}
 {{- $person := dict
-  "@context" "https://schema.org"
   "@type" "Person"
+  "@id" $personId
   "name" "Stefan Mikolajczyk"
   "alternateName" "Stefan Miko"
-  "url" "https://stefanmiko.com/"
-  "jobTitle" "Technical writer and documentation engineer"
+  "url" (printf "%s/" $base)
+  "image" (printf "%s/s.png" $base)
+  "jobTitle" "Documentation engineer and developer experience consultant"
   "email" "hey@stefanmiko.com"
-  "worksFor" (dict "@type" "Organization" "name" "Visusolis" "url" "https://visusolis.com")
-  "sameAs" (slice "https://www.linkedin.com/in/stefan-mikolajczyk/" "https://github.com/snmkl")
-  "knowsAbout" (slice "Mintlify" "technical writing" "developer documentation" "API documentation" "MDX" "OpenAPI")
-}}
-<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
-{{- if eq .RelPermalink "/work/" }}
-{{- $service := dict
-  "@context" "https://schema.org"
-  "@type" "Service"
-  "name" "Documentation for developer products"
-  "serviceType" "Developer documentation: docs sites, API references, migrations, docs-as-code and agent-readable content"
-  "url" "https://stefanmiko.com/work/"
-  "description" "Documentation for developer products: docs site and information architecture, API reference from OpenAPI, migrations from GitBook, ReadMe, Docusaurus or Mintlify, docs-as-code checks, and documentation for AI agents. Currently docs.orq.ai for Orq.ai."
-  "provider" (dict "@type" "Person" "name" "Stefan Mikolajczyk" "url" "https://stefanmiko.com/")
-  "areaServed" "Worldwide"
-  "knowsAbout" (slice "developer documentation" "API documentation" "OpenAPI" "information architecture" "Mintlify" "docs as code" "docs migration" "llms.txt")
-  "hasOfferCatalog" (dict
-    "@type" "OfferCatalog"
-    "name" "Engagements"
-    "itemListElement" (slice
-      (dict "@type" "Offer" "name" "Documentation audit" "description" "Support tickets, broken links, OpenAPI diff and quickstart review, delivered as a prioritised fix list. One to two weeks.")
-      (dict "@type" "Offer" "name" "Documentation migration" "description" "Platform move with URL map, redirects, anchor preservation and side-by-side cutover. Three to six weeks.")
-      (dict "@type" "Offer" "name" "Documentation retainer" "description" "I own a product area, write with your engineers and keep the reference in sync with releases. Monthly.")
+  "worksFor" (dict "@id" $orgId)
+  "founder" (dict "@id" $orgId)
+  "sameAs" (slice "https://www.linkedin.com/in/stefan-mikolajczyk/" "https://github.com/snmkl" "https://www.upwork.com/freelancers/~01efc50bcd1365e4e7")
+  "knowsAbout" (slice "Mintlify" "technical writing" "developer documentation" "API documentation" "MDX" "OpenAPI" "information architecture" "docs as code" "llms.txt" "engineering management" "platform engineering" "internal APIs" "CLI tooling" "product ownership" "developer experience")
+-}}
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgId
+  "name" "Visusolis"
+  "url" "https://visusolis.com/"
+  "founder" (dict "@id" $personId)
+-}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteId
+  "url" (printf "%s/" $base)
+  "name" "stefan miko"
+  "inLanguage" "en-US"
+  "publisher" (dict "@id" $personId)
+-}}
+{{- $graph := slice $website $person $org -}}
+{{- if and (eq .Section "w") .IsPage -}}
+  {{- $desc := .Description | default (.Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | truncate 200) -}}
+  {{- $graph = $graph | append (dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#article" .Permalink)
+    "isPartOf" (dict "@id" $websiteId)
+    "headline" .Title
+    "description" $desc
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" (dict "@id" $personId)
+    "publisher" (dict "@id" $personId)
+    "inLanguage" "en-US"
+    "articleSection" "posts"
+    "wordCount" .WordCount
+    "keywords" (delimit (.Params.tags | default slice) ", ")
+  ) -}}
+{{- end -}}
+{{- if eq .RelPermalink "/work/" -}}
+  {{- $graph = $graph | append (dict
+    "@type" "Service"
+    "@id" (printf "%s/work/#service" $base)
+    "name" "Documentation, engineering, product ownership and developer experience"
+    "serviceType" "Developer documentation, engineering expertise, product ownership and developer experience for developer products"
+    "url" (printf "%s/work/" $base)
+    "description" "Documentation, engineering expertise, product ownership and developer experience for scaleups with developer products: docs sites and information architecture, API references from OpenAPI, migrations from GitBook, ReadMe, Docusaurus or Mintlify, docs-as-code checks, agent-readable content, backend and platform engineering, internal APIs, CLI tooling, product ownership and developer experience. Currently docs.orq.ai for Orq.ai."
+    "provider" (dict "@id" $personId)
+    "areaServed" "Worldwide"
+    "knowsAbout" (slice "developer documentation" "API documentation" "OpenAPI" "information architecture" "Mintlify" "docs as code" "docs migration" "llms.txt" "backend engineering" "platform engineering" "internal APIs" "CLI tooling" "product ownership" "developer experience")
+    "hasOfferCatalog" (dict
+      "@type" "OfferCatalog"
+      "name" "Engagements"
+      "itemListElement" (slice
+        (dict "@type" "Offer" "name" "Documentation audit" "description" "Support tickets, broken links, OpenAPI diff and quickstart review, delivered as a prioritised fix list. One to two weeks, fixed price.")
+        (dict "@type" "Offer" "name" "Documentation migration" "description" "Platform move to Mintlify with URL map, redirects, anchor preservation and side-by-side cutover. Three to six weeks, quoted per project.")
+        (dict "@type" "Offer" "name" "Documentation retainer" "description" "I own a product area, write with your engineers and keep the reference in sync with releases. Monthly retainer.")
+        (dict "@type" "Offer" "name" "Engineering expertise" "description" "Hands-on engineering for developer products: backend, infrastructure, internal APIs and CLI tooling. Scoped per project.")
+        (dict "@type" "Offer" "name" "Product ownership" "description" "Own a product area end to end: scope, requirements, prioritisation and delivery alongside your engineering team. Scoped per engagement.")
+        (dict "@type" "Offer" "name" "Developer experience" "description" "Developer experience for your users and engineering team: API ergonomics, tooling, docs-as-code workflows and CI checks. Scoped per project.")
+      )
     )
-  )
-}}
-<script type="application/ld+json">{{ $service | jsonify | safeJS }}</script>
-{{- end }}
+  ) -}}
+{{- end -}}
+{{- if not .IsHome -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "home" "item" (printf "%s/" $base)) -}}
+  {{- $pos := 1 -}}
+  {{- if and (eq .Section "w") .IsPage -}}
+    {{- $pos = add $pos 1 -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" "posts" "item" (printf "%s/w/" $base)) -}}
+  {{- end -}}
+  {{- $pos = add $pos 1 -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" .Permalink) "itemListElement" $crumbs) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
 {{ with .Params.script }}
   {{ $js := resources.Get . | minify }}
   <script src="{{ $js.RelPermalink }}"></script>

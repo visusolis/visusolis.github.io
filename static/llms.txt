@@ -1,9 +1,9 @@
 # Stefan Mikolajczyk
 
-> Documentation engineer for scaleups whose docs are mostly read by AI agents. I make Mintlify documentation accurate, agent-readable and maintainable: `docs.json` information architecture, MDX, OpenAPI references, `llms.txt` and structured data, migrations, and CI checks that keep retrieval honest. Founder of Visusolis. Currently maintaining docs.orq.ai.
+> Documentation engineer, product owner and developer experience consultant for scaleups with developer products. I offer documentation, engineering expertise, product ownership and developer experience: Mintlify documentation (`docs.json` information architecture, MDX, OpenAPI references, `llms.txt` and structured data, migrations, CI checks), backend and platform engineering, internal APIs, CLI tooling, product ownership and developer experience. Founder of Visusolis. Currently maintaining docs.orq.ai.
 
 Canonical site: https://stefanmiko.com/
-Last updated: 2026-12-01
+Last updated: 2026-12-22
 
 ## Agentic documentation
 
@@ -27,13 +27,28 @@ Mintlify is my main platform. Today: [docs.orq.ai](https://docs.orq.ai), the Min
 
 ## Who I work with
 
-Scaleups with developer products — AI/LLM platforms, infrastructure, APIs, developer tools — where the docs site ships faster than the writers can follow and where agents now arrive before humans do. Three to six week engagements or a monthly retainer.
+Scaleups with developer products — AI/LLM platforms, infrastructure, APIs, developer tools — that need documentation, engineering expertise, product ownership or developer experience. Engagements are scoped per project or as a monthly retainer.
 
 ## Services
 
-- Documentation audit: support tickets, broken links, OpenAPI diff, quickstart review, search-gap analysis. One to two weeks, fixed price, delivered as a prioritised fix list.
-- Mintlify migration: platform move with URL map, redirects, anchor preservation and side-by-side cutover. Three to six weeks.
+- Documentation audit: support tickets, broken links, OpenAPI diff, quickstart review and search-gap analysis, delivered as a prioritised fix list. One to two weeks, fixed price.
+- Documentation migration: platform move to Mintlify from GitBook, ReadMe, Docusaurus, MkDocs or a hand-rolled static site, with a page-level URL map, redirects, anchor preservation and a side-by-side cutover. Three to six weeks, quoted per project.
 - Documentation retainer: I own a product area, write with the engineers, and keep the reference in sync with releases. Monthly.
+- Engineering expertise: hands-on engineering for developer products — backend, infrastructure, internal APIs and CLI tooling. Scoped per project.
+- Product ownership: own a product area end to end — scope, requirements, prioritisation and delivery alongside your engineering team. Scoped per engagement.
+- Developer experience: developer experience for your users and engineering team — API ergonomics, tooling, docs-as-code workflows and CI checks. Scoped per project.
+
+## FAQ
+
+- What do you do? Documentation engineer, product owner and developer experience consultant for scaleups with developer products — AI/LLM platforms, infrastructure, APIs and developer tools. I offer documentation, engineering expertise, product ownership and developer experience. Independent, through Visusolis, since 2022.
+- Do you only do documentation? No. Alongside documentation I offer engineering expertise (backend, infrastructure, internal APIs, CLI tooling), product ownership (owning a product area end to end with your engineers) and developer experience (API ergonomics, tooling, docs-as-code workflows and CI checks).
+- What does a documentation engineer do? I make developer documentation accurate and agent-readable: information architecture in `docs.json`, MDX guides, OpenAPI references, `llms.txt` and structured data, migrations, and CI checks that keep retrieval honest.
+- How much does the work cost? Documentation audits are fixed price. Migrations, retainers, engineering, product ownership and developer experience engagements are scoped per engagement before work starts. Email visusolis@stefanmiko.com for a quote.
+- Do you only work with Mintlify? Mintlify is my main platform — I currently maintain [docs.orq.ai](https://docs.orq.ai), the Mintlify site for Orq.ai's AI/LLM platform. I also migrate documentation to Mintlify from GitBook, ReadMe, Docusaurus, MkDocs or a hand-rolled static site.
+- How do you migrate docs without breaking links? A migration starts with a page-level URL map and keeps redirects and anchors in place, so internal links keep working during and after the move. Cutover is side-by-side before the old site is retired.
+- What does "documentation for AI agents" mean in practice? Agents read your docs as text, so I publish `llms.txt` and `llms-full.txt`, JSON-LD for services and FAQs, stable headings and anchors, and question-shaped sections mapped to real support tickets and search queries.
+- Who do you work with? Scaleups with developer products — AI/LLM platforms, infrastructure, APIs and developer tools — that need documentation, engineering expertise, product ownership or developer experience. Clients since 2022 include Orq.ai, Returnless, Qovery, Saber, Bloom Credit, NexusOne, Arbitrum, vi-grade and SecureLabs.
+- How do we start? Email visusolis@stefanmiko.com with a link to your docs, your current stack and your timeline. I reply with next steps, usually a short call and a written scope.
 
 ## Background
 
@@ -41,9 +56,10 @@ My corporate roles were engineering and management, not documentation. Ten years
 
 ## Key pages
 
-- [Work and client history](https://stefanmiko.com/work/): Mintlify and documentation consulting for scaleups, clients, engagement types, contact.
+- [Work and client history](https://stefanmiko.com/work/): documentation, engineering, product ownership and developer experience consulting for scaleups, clients, contact.
 - [How I got here](https://stefanmiko.com/w/whatsacareer/): the longer story from engineering to documentation.
 - [Posts](https://stefanmiko.com/w/): writing on documentation, engineering and other things.
+- [Full site text](https://stefanmiko.com/llms-full.txt): llms-full.txt with the home, work, software and post text in one file.
 
 ## Clients
 
@@ -60,5 +76,4 @@ Corporate employers (engineering and management roles, no documentation work): W
 ## Optional
 
 - [Apps](https://stefanmiko.com/apps/): small macOS tools.
-- [Now](https://stefanmiko.com/now/): what I am doing at the moment.
 - [Library](https://stefanmiko.com/library/): books, films and music.

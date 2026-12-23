@@ -1,7 +1,8 @@
 +++
 title = 'work'
-description = 'Stefan Mikolajczyk, technical writer and documentation engineer. Client history since 2022 through Visusolis: developer documentation, API references and technical writing.'
+description = 'Stefan Mikolajczyk, documentation engineer and developer experience consultant. Client history since 2022 through Visusolis: developer documentation, engineering, product ownership and developer experience.'
 date = 2024-08-25T21:05:58+02:00
+lastmod = 2026-12-22T12:00:00+01:00
 menu = 'main'
 weight = 3
 rss_exclude = true

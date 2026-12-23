@@ -39,9 +39,10 @@
       <time datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date.Format "January 2006" | lower }}</time>
     </p>
     {{- $title := .Title -}}
+    {{- $date := .Date.Format "January 2006" -}}
     {{- range $i, $img := .Params.images }}
     <figure>
-      <img src="{{ $img }}" alt="{{ $title }}" {{ if eq $i 0 }}loading="eager"{{ else }}loading="lazy"{{ end }} decoding="async">
+      <img src="{{ $img }}" alt="{{ $title }} — photo {{ add $i 1 }}, {{ $date }}" {{ if eq $i 0 }}loading="eager"{{ else }}loading="lazy"{{ end }} decoding="async">
       <figcaption>{{ $title }}</figcaption>
     </figure>
     {{- end }}
