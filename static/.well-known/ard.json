@@ -1,0 +1,139 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Stefan Mikolajczyk",
+    "identifier": "https://stefanmiko.com/",
+    "documentationUrl": "https://stefanmiko.com/llms.txt",
+    "logoUrl": "https://stefanmiko.com/s.png"
+  },
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:stefanmiko.com:work",
+      "displayName": "Stefan Mikolajczyk work and services",
+      "type": "text/markdown",
+      "url": "https://stefanmiko.com/work.md",
+      "description": "Documentation, engineering expertise, product ownership and developer experience for scaleups with developer products. Includes services, client history, when-to-use guidance and contact.",
+      "capabilities": ["documentation-audit", "mintlify-migration", "documentation-maintenance", "engineering-expertise", "product-ownership", "developer-experience"],
+      "tags": ["mintlify", "documentation", "developer-experience", "engineering", "product-ownership"],
+      "representativeQueries": [
+        "who can audit our Mintlify documentation",
+        "Mintlify migration consultant",
+        "documentation engineer for developer products",
+        "developer experience and product ownership consultant"
+      ],
+      "trustManifests": [
+        {
+          "contributor": "https://stefanmiko.com/",
+          "subject": {
+            "identifier": "urn:air:stefanmiko.com:work",
+            "type": "text/markdown",
+            "url": "https://stefanmiko.com/work.md"
+          },
+          "extensions": {
+            "publisher": {
+              "name": "Stefan Mikolajczyk",
+              "domain": "stefanmiko.com",
+              "contact": "visusolis@stefanmiko.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:stefanmiko.com:pricing",
+      "displayName": "Stefan Mikolajczyk pricing",
+      "type": "text/markdown",
+      "url": "https://stefanmiko.com/pricing.md",
+      "description": "Consulting hours are $100 per hour for engineering expertise, product ownership and developer experience. Documentation audits, migrations and retainers are quoted per project or engagement.",
+      "capabilities": ["pricing", "consulting-rates"],
+      "tags": ["pricing", "consulting", "documentation-audit"],
+      "representativeQueries": [
+        "consulting hourly rate for documentation engineer",
+        "how much does a Mintlify documentation audit cost",
+        "documentation migration pricing"
+      ],
+      "trustManifests": [
+        {
+          "contributor": "https://stefanmiko.com/",
+          "subject": {
+            "identifier": "urn:air:stefanmiko.com:pricing",
+            "type": "text/markdown",
+            "url": "https://stefanmiko.com/pricing.md"
+          },
+          "extensions": {
+            "publisher": {
+              "name": "Stefan Mikolajczyk",
+              "domain": "stefanmiko.com",
+              "contact": "visusolis@stefanmiko.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:stefanmiko.com:about",
+      "displayName": "About Stefan Mikolajczyk",
+      "type": "text/markdown",
+      "url": "https://stefanmiko.com/about.md",
+      "description": "Background of Stefan Mikolajczyk: ten years in software engineering at OVHcloud and WeTransfer, independent through Visusolis since 2022, documentation, engineering, product ownership and developer experience.",
+      "capabilities": ["about", "background"],
+      "tags": ["about", "documentation", "engineering", "mintlify"],
+      "representativeQueries": [
+        "who is Stefan Mikolajczyk",
+        "Stefan Miko documentation engineer background",
+        "documentation consultant experience OVHcloud WeTransfer"
+      ],
+      "trustManifests": [
+        {
+          "contributor": "https://stefanmiko.com/",
+          "subject": {
+            "identifier": "urn:air:stefanmiko.com:about",
+            "type": "text/markdown",
+            "url": "https://stefanmiko.com/about.md"
+          },
+          "extensions": {
+            "publisher": {
+              "name": "Stefan Mikolajczyk",
+              "domain": "stefanmiko.com",
+              "contact": "visusolis@stefanmiko.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:stefanmiko.com:contact",
+      "displayName": "Contact Stefan Mikolajczyk",
+      "type": "text/markdown",
+      "url": "https://stefanmiko.com/contact.md",
+      "description": "How to contact Stefan Mikolajczyk for documentation, engineering, product ownership and developer experience work, including emails, LinkedIn and GitHub.",
+      "capabilities": ["contact", "enquiry"],
+      "tags": ["contact", "consulting"],
+      "representativeQueries": [
+        "how to contact Stefan Mikolajczyk for documentation work",
+        "hire Mintlify documentation engineer"
+      ],
+      "trustManifests": [
+        {
+          "contributor": "https://stefanmiko.com/",
+          "subject": {
+            "identifier": "urn:air:stefanmiko.com:contact",
+            "type": "text/markdown",
+            "url": "https://stefanmiko.com/contact.md"
+          },
+          "extensions": {
+            "publisher": {
+              "name": "Stefan Mikolajczyk",
+              "domain": "stefanmiko.com",
+              "contact": "visusolis@stefanmiko.com"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
