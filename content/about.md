@@ -2,6 +2,7 @@
 title = 'about'
 description = 'Stefan Mikolajczyk, documentation engineer, product owner and developer experience consultant. Software engineer for ten years, independent through Visusolis since 2022.'
 date = 2026-12-22T12:00:00+01:00
+rss_exclude = true
 +++
 
 Engineer first, writer second.

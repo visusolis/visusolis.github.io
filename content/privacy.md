@@ -2,6 +2,7 @@
 title = 'privacy'
 description = 'Privacy notes for stefanmiko.com: no analytics, cookies, accounts or forms, and what GitHub Pages and external links may see.'
 date = 2026-12-22T12:00:00+01:00
+rss_exclude = true
 +++
 
 This is a static site. It has no accounts, no contact forms, no comments, no newsletter and no analytics or tracking scripts. Fonts are self-hosted.

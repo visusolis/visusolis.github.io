@@ -2,6 +2,7 @@
 title = 'contact'
 description = 'How to get in touch with Stefan Mikolajczyk about documentation, engineering, product ownership and developer experience.'
 date = 2026-12-22T12:00:00+01:00
+rss_exclude = true
 +++
 
 Email is the best way to reach me.
