@@ -1,7 +1,7 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {{- $allowed := slice "w" "photos" "thoughts" -}}
-{{- $rootPages := slice "/work/" "/apps/" "/library/" "/music/" "/visuals/" -}}
+{{- $rootPages := slice "/work/" "/apps/" "/library/" "/music/" "/visuals/" "/about/" "/contact/" "/privacy/" -}}
 {{- $pages := slice site.Home -}}
 {{- range site.Pages -}}
   {{- $include := false -}}

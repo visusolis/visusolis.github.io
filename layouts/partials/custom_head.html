@@ -11,6 +11,7 @@
   "alternateName" "Stefan Miko"
   "url" (printf "%s/" $base)
   "image" (printf "%s/s.png" $base)
+  "description" "Documentation engineer, product owner and developer experience consultant for scaleups with developer products. Offers documentation, engineering expertise, product ownership and developer experience. Founder of Visusolis; maintains docs.orq.ai."
   "jobTitle" "Documentation engineer and developer experience consultant"
   "email" "hey@stefanmiko.com"
   "worksFor" (dict "@id" $orgId)
@@ -23,6 +24,8 @@
   "@id" $orgId
   "name" "Visusolis"
   "url" "https://visusolis.com/"
+  "email" "visusolis@stefanmiko.com"
+  "contactPoint" (dict "@type" "ContactPoint" "contactType" "sales" "email" "visusolis@stefanmiko.com")
   "founder" (dict "@id" $personId)
 -}}
 {{- $website := dict
@@ -71,7 +74,7 @@
       "itemListElement" (slice
         (dict "@type" "Offer" "name" "Documentation audit" "description" "Support tickets, broken links, OpenAPI diff and quickstart review, delivered as a prioritised fix list. One to two weeks, fixed price.")
         (dict "@type" "Offer" "name" "Documentation migration" "description" "Platform move to Mintlify with URL map, redirects, anchor preservation and side-by-side cutover. Three to six weeks, quoted per project.")
-        (dict "@type" "Offer" "name" "Documentation retainer" "description" "I own a product area, write with your engineers and keep the reference in sync with releases. Monthly retainer.")
+        (dict "@type" "Offer" "name" "Documentation retainer" "description" "I own a product area, write with your engineers and keep the reference in sync with releases. Mostly automated drift checks against the OpenAPI spec and shipped changes, with customer feedback in the loop (failed searches, repeated support questions, invalid API payloads). Monthly retainer.")
         (dict "@type" "Offer" "name" "Engineering expertise" "description" "Hands-on engineering for developer products: backend, infrastructure, internal APIs and CLI tooling. Scoped per project.")
         (dict "@type" "Offer" "name" "Product ownership" "description" "Own a product area end to end: scope, requirements, prioritisation and delivery alongside your engineering team. Scoped per engagement.")
         (dict "@type" "Offer" "name" "Developer experience" "description" "Developer experience for your users and engineering team: API ergonomics, tooling, docs-as-code workflows and CI checks. Scoped per project.")
