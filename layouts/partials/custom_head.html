@@ -29,6 +29,7 @@
   "url" "https://visusolis.com/"
   "email" "visusolis@stefanmiko.com"
   "contactPoint" (dict "@type" "ContactPoint" "contactType" "sales" "email" "visusolis@stefanmiko.com")
+  "address" (dict "@type" "PostalAddress" "streetAddress" "Ahtri tn 12" "addressLocality" "Tallinn" "addressRegion" "Harju maakond" "postalCode" "10151" "addressCountry" "EE")
   "founder" (dict "@id" $personId)
 -}}
 {{- $website := dict
@@ -78,9 +79,6 @@
         (dict "@type" "Offer" "name" "Documentation audit" "description" "Support tickets, broken links, OpenAPI diff and quickstart review, delivered as a prioritised fix list. One to two weeks, quoted per project.")
         (dict "@type" "Offer" "name" "Documentation migration" "description" "Platform move to Mintlify with URL map, redirects, anchor preservation and side-by-side cutover. Three to six weeks, quoted per project.")
         (dict "@type" "Offer" "name" "Documentation retainer" "description" "I own a product area, write with your engineers and keep the reference in sync with releases. Mostly automated drift checks against the OpenAPI spec and shipped changes, with customer feedback in the loop (failed searches, repeated support questions, invalid API payloads). Monthly retainer.")
-        (dict "@type" "Offer" "name" "Engineering expertise" "description" "Hands-on engineering for developer products: backend, infrastructure, internal APIs and CLI tooling. Scoped per project.")
-        (dict "@type" "Offer" "name" "Product ownership" "description" "Own a product area end to end: scope, requirements, prioritisation and delivery alongside your engineering team. Scoped per engagement.")
-        (dict "@type" "Offer" "name" "Developer experience" "description" "Developer experience for your users and engineering team: API ergonomics, tooling, docs-as-code workflows and CI checks. Scoped per project.")
         (dict "@type" "Offer" "name" "Engineering expertise" "description" "Hands-on engineering for developer products: backend, infrastructure, internal APIs and CLI tooling. Billed at $100 per hour." "price" "100" "priceCurrency" "USD")
         (dict "@type" "Offer" "name" "Product ownership" "description" "Own a product area end to end: scope, requirements, prioritisation and delivery alongside your engineering team. Billed at $100 per hour." "price" "100" "priceCurrency" "USD")
         (dict "@type" "Offer" "name" "Developer experience" "description" "Developer experience for your users and engineering team: API ergonomics, tooling, docs-as-code workflows and CI checks. Billed at $100 per hour." "price" "100" "priceCurrency" "USD")

@@ -12,6 +12,7 @@ Email is the best way to reach me.
 - LinkedIn: [stefan-mikolajczyk](https://www.linkedin.com/in/stefan-mikolajczyk/)
 - GitHub: [snmkl](https://github.com/snmkl)
 - Upwork: [freelance profile](https://www.upwork.com/freelancers/~01efc50bcd1365e4e7)
+- Registered address: Visusolis OÜ, Ahtri tn 12, 10151 Tallinn, Estonia
 
 For work enquiries, send a link to your docs or product, the stack you are on (Mintlify, ReadMe, Docusaurus, GitBook, MkDocs or a hand-rolled site), and roughly when you need it. If you already know what is wrong, include an example page or support ticket.
 
