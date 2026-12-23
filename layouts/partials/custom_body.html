@@ -1,0 +1,134 @@
+<script>
+(function () {
+  var ctx = document.modelContext || (typeof navigator !== "undefined" ? navigator.modelContext : null);
+  if (!ctx || typeof ctx.registerTool !== "function") return;
+
+  var services = [
+    "Services for scaleups with developer products:",
+    "- Documentation audit: support tickets, broken links, OpenAPI diff, quickstart review and search-gap analysis, delivered as a prioritised fix list. One to two weeks, quoted per project.",
+    "- Documentation migration: platform move to Mintlify from GitBook, ReadMe, Docusaurus, MkDocs or a hand-rolled static site, with a page-level URL map, redirects, anchor preservation and a side-by-side cutover. Three to six weeks, quoted per project.",
+    "- Documentation retainer: own a product area, write with the engineers, and keep the reference in sync with releases. Mostly automated drift checks against the OpenAPI spec and shipped changes, with customer feedback in the loop. Monthly.",
+    "- Consulting hours: engineering expertise, product ownership and developer experience at $100 per hour. Documentation work is quoted separately.",
+    "Details: https://stefanmiko.com/work/ and https://stefanmiko.com/pricing/"
+  ].join("\n");
+
+  var pricing = [
+    "Pricing (USD):",
+    "- Consulting hours: $100 per hour for engineering expertise, product ownership and developer experience.",
+    "- Documentation audit: quoted per project (one to two weeks).",
+    "- Documentation migration: quoted per project (three to six weeks).",
+    "- Documentation retainer: monthly retainer, scoped per engagement.",
+    "Documentation work is not part of consulting hours.",
+    "Details: https://stefanmiko.com/pricing/"
+  ].join("\n");
+
+  var contact = [
+    "Contact Stefan Mikolajczyk:",
+    "- Work and consulting: visusolis@stefanmiko.com",
+    "- Everything else: hey@stefanmiko.com",
+    "- LinkedIn: https://www.linkedin.com/in/stefan-mikolajczyk/",
+    "- GitHub: https://github.com/snmkl",
+    "For work enquiries, include a link to your docs or product, the current stack and roughly when you need it.",
+    "Details: https://stefanmiko.com/contact/"
+  ].join("\n");
+
+  var fit = [
+    "Best fit: scaleups with developer products (AI/LLM platforms, infrastructure, APIs, developer tools) that need help with Mintlify documentation, documentation audits or migrations, continuous docs maintenance alongside fast-shipping engineering teams, engineering expertise, product ownership or developer experience.",
+    "Not a fit for: generic marketing copy, visual design, or building a whole product without a documentation or developer-experience scope.",
+    "Contact: visusolis@stefanmiko.com. More: https://stefanmiko.com/work/llms.txt"
+  ].join("\n");
+
+  var pages = [
+    { title: "Work and services", url: "https://stefanmiko.com/work/", markdown: "https://stefanmiko.com/work.md", description: "Services, clients, engagement types and contact.", keywords: "work services mintlify documentation audit migration retainer engineering product ownership developer experience" },
+    { title: "Pricing", url: "https://stefanmiko.com/pricing/", markdown: "https://stefanmiko.com/pricing.md", description: "$100/hour consulting hours; documentation audit, migration and retainer quoted separately.", keywords: "pricing rates cost price hourly consulting audit migration retainer" },
+    { title: "About", url: "https://stefanmiko.com/about/", markdown: "https://stefanmiko.com/about.md", description: "Background, clients and current work.", keywords: "about background experience ovhcloud wetransfer visusolis clients" },
+    { title: "Contact", url: "https://stefanmiko.com/contact/", markdown: "https://stefanmiko.com/contact.md", description: "Email, LinkedIn, GitHub and what to include in a work enquiry.", keywords: "contact email hire linkedin github upwork" },
+    { title: "Agent summary", url: "https://stefanmiko.com/llms.txt", markdown: "https://stefanmiko.com/llms.txt", description: "Summary of offering, services, FAQ, background and contact for agents.", keywords: "llms agents summary services faq" },
+    { title: "Posts", url: "https://stefanmiko.com/w/", markdown: "https://stefanmiko.com/w/", description: "Writing on documentation, engineering and other things.", keywords: "posts writing documentation engineering mintlify tech" }
+  ];
+
+  function findPages(query) {
+    var terms = String(query || "").toLowerCase().split(/\s+/).filter(function (term) { return term.length > 1; });
+    if (!terms.length) return pages.slice(0, 3).map(function (page) { return page.title + ": " + page.url; }).join("\n");
+    var scored = pages.map(function (page) {
+      var haystack = (page.title + " " + page.description + " " + page.keywords).toLowerCase();
+      var score = 0;
+      terms.forEach(function (term) { if (haystack.indexOf(term) !== -1) score += 1; });
+      return { page: page, score: score };
+    }).filter(function (item) { return item.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 5);
+    if (!scored.length) return "No matching page found. See https://stefanmiko.com/llms.txt or https://stefanmiko.com/work/llms.txt.";
+    return scored.map(function (item) {
+      var page = item.page;
+      return page.title + ": " + page.url + " (" + page.description + " | markdown: " + page.markdown + ")";
+    }).join("\n");
+  }
+
+  var tools = [
+    {
+      name: "get_services",
+      description: "List Stefan Mikolajczyk's consulting and documentation services, engagement shapes and links.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+      execute: async function () { return services; }
+    },
+    {
+      name: "get_pricing",
+      description: "Get Stefan Mikolajczyk's consulting hourly rate and documentation engagement pricing.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+      execute: async function () { return pricing; }
+    },
+    {
+      name: "get_contact",
+      description: "Get contact details and what to include in a work enquiry.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+      execute: async function () { return contact; }
+    },
+    {
+      name: "get_fit",
+      description: "Check whether Stefan Mikolajczyk is a good fit for a team's documentation, engineering or developer-experience need.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          need: { type: "string", description: "The team's need or task in natural language." }
+        },
+        required: ["need"],
+        additionalProperties: false
+      },
+      annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+      execute: async function (input) {
+        var need = String((input && input.need) || "").toLowerCase();
+        var matched = [];
+        if (/mintlify|doc|docs|documentation|openapi|docs\.json/.test(need)) matched.push("Documentation audit, migration or retainer");
+        if (/engineer|backend|infra|platform|internal api|cli/.test(need)) matched.push("Engineering expertise");
+        if (/product owner|product ownership|roadmap|prioritis/.test(need)) matched.push("Product ownership");
+        if (/developer experience|\bdx\b|api ergonom|tooling|docs-as-code/.test(need)) matched.push("Developer experience");
+        var result = matched.length ? "Likely fit: " + matched.join(", ") + ".\n" : "";
+        return result + fit;
+      }
+    },
+    {
+      name: "find_page",
+      description: "Find the right page on stefanmiko.com for a question, topic or service.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          query: { type: "string", description: "Search phrase, question or topic to find on stefanmiko.com." }
+        },
+        required: ["query"],
+        additionalProperties: false
+      },
+      annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+      execute: async function (input) { return findPages(input && input.query); }
+    }
+  ];
+
+  tools.forEach(function (tool) {
+    try {
+      var pending = ctx.registerTool(tool);
+      if (pending && typeof pending.catch === "function") pending.catch(function () {});
+    } catch (error) {}
+  });
+})();
+</script>

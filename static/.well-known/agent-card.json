@@ -1,0 +1,63 @@
+{
+  "name": "Stefan Mikolajczyk",
+  "description": "Documentation engineer, product owner and developer experience consultant for scaleups with developer products. Offers documentation audits, Mintlify migrations, continuous documentation maintenance, engineering expertise, product ownership and developer experience.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Visusolis",
+    "url": "https://visusolis.com/"
+  },
+  "documentationUrl": "https://stefanmiko.com/llms.txt",
+  "iconUrl": "https://stefanmiko.com/s.png",
+  "supportedInterfaces": [
+    {
+      "url": "https://stefanmiko.com/contact/",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "documentation-audit",
+      "name": "Documentation audit",
+      "description": "Audit a docs site for broken links, OpenAPI drift, quickstart accuracy, unanswered support tickets and agent readability. Delivered as a prioritised fix list in one to two weeks. Contact visusolis@stefanmiko.com.",
+      "tags": ["documentation", "mintlify", "audit", "openapi"],
+      "examples": [
+        "Audit our Mintlify documentation for broken links and stale pages",
+        "Review our docs quickstart and OpenAPI reference"
+      ]
+    },
+    {
+      "id": "mintlify-migration",
+      "name": "Mintlify documentation migration",
+      "description": "Move a docs site to Mintlify from GitBook, ReadMe, Docusaurus, MkDocs or a static site with a page-level URL map, redirects, preserved anchors and a side-by-side cutover. Three to six weeks. Contact visusolis@stefanmiko.com.",
+      "tags": ["mintlify", "migration", "documentation"],
+      "examples": [
+        "Migrate our docs to Mintlify without breaking links",
+        "Move our GitBook documentation to Mintlify"
+      ]
+    },
+    {
+      "id": "documentation-maintenance",
+      "name": "Continuous documentation maintenance",
+      "description": "Own a product area and keep documentation in sync with fast-shipping engineering teams: automated drift checks against the OpenAPI spec and shipped changes, with customer feedback from support, search and API errors in the loop. Monthly retainer.",
+      "tags": ["documentation", "maintenance", "retainer", "mintlify"],
+      "examples": [
+        "Keep our Mintlify docs in sync with releases",
+        "Set up automated drift checks for our documentation"
+      ]
+    },
+    {
+      "id": "engineering-and-developer-experience",
+      "name": "Engineering, product ownership and developer experience",
+      "description": "Hands-on engineering (backend, infrastructure, internal APIs, CLI tooling), product ownership and developer experience work for developer products. Consulting hours are $100 per hour.",
+      "tags": ["engineering", "developer-experience", "product-ownership", "consulting"],
+      "examples": [
+        "Help improve developer experience for our API platform",
+        "Product ownership for a developer product area"
+      ]
+    }
+  ]
+}
