@@ -44,19 +44,19 @@ How to contact me: email visusolis@stefanmiko.com with a link to the docs or pro
 
 ## Services
 
-- Documentation audit: support tickets, broken links, OpenAPI diff, quickstart review and search-gap analysis, delivered as a prioritised fix list. One to two weeks, fixed price.
+- Documentation audit: support tickets, broken links, OpenAPI diff, quickstart review and search-gap analysis, delivered as a prioritised fix list. One to two weeks, quoted per project.
 - Documentation migration: platform move to Mintlify from GitBook, ReadMe, Docusaurus, MkDocs or a hand-rolled static site, with a page-level URL map, redirects, anchor preservation and a side-by-side cutover. Three to six weeks, quoted per project.
 - Documentation retainer: I own a product area, write with the engineers, and keep the reference in sync with releases. Mostly automated drift checks against the OpenAPI spec and shipped changes, with customer feedback in the loop (failed searches, repeated support questions, invalid API payloads). Monthly.
-- Engineering expertise: hands-on engineering for developer products — backend, infrastructure, internal APIs and CLI tooling. Scoped per project.
-- Product ownership: own a product area end to end — scope, requirements, prioritisation and delivery alongside your engineering team. Scoped per engagement.
-- Developer experience: developer experience for your users and engineering team — API ergonomics, tooling, docs-as-code workflows and CI checks. Scoped per project.
+- Engineering expertise: hands-on engineering for developer products — backend, infrastructure, internal APIs and CLI tooling. $100 per hour.
+- Product ownership: own a product area end to end — scope, requirements, prioritisation and delivery alongside your engineering team. $100 per hour.
+- Developer experience: developer experience for your users and engineering team — API ergonomics, tooling, docs-as-code workflows and CI checks. $100 per hour.
 
 ## FAQ
 
 - What do you do? Documentation engineer, product owner and developer experience consultant for scaleups with developer products — AI/LLM platforms, infrastructure, APIs and developer tools. I offer documentation, engineering expertise, product ownership and developer experience. Independent, through Visusolis, since 2022.
 - Do you only do documentation? No. Alongside documentation I offer engineering expertise (backend, infrastructure, internal APIs, CLI tooling), product ownership (owning a product area end to end with your engineers) and developer experience (API ergonomics, tooling, docs-as-code workflows and CI checks).
 - What does a documentation engineer do? I make developer documentation accurate and agent-readable: information architecture in `docs.json`, MDX guides, OpenAPI references, `llms.txt` and structured data, migrations, and CI checks that keep retrieval honest.
-- How much does the work cost? Documentation audits are fixed price. Migrations, retainers, engineering, product ownership and developer experience engagements are scoped per engagement before work starts. Email visusolis@stefanmiko.com for a quote.
+- How much does the work cost? Consulting hours are $100/hour. Documentation audits, migrations and retainers are quoted per project or engagement before work starts. Email visusolis@stefanmiko.com for a quote or to book hours.
 - Do you only work with Mintlify? Mintlify is my main platform — I currently maintain [docs.orq.ai](https://docs.orq.ai), the Mintlify site for Orq.ai's AI/LLM platform. I also migrate documentation to Mintlify from GitBook, ReadMe, Docusaurus, MkDocs or a hand-rolled static site.
 - How do you migrate docs without breaking links? A migration starts with a page-level URL map and keeps redirects and anchors in place, so internal links keep working during and after the move. Cutover is side-by-side before the old site is retired.
 - What does "documentation for AI agents" mean in practice? Agents read your docs as text, so I publish `llms.txt` and `llms-full.txt`, JSON-LD for services and FAQs, stable headings and anchors, and question-shaped sections mapped to real support tickets and search queries.
@@ -70,6 +70,7 @@ My corporate roles were engineering and management, not documentation. Ten years
 ## Key pages
 
 - [Work and client history](https://stefanmiko.com/work/): documentation, engineering, product ownership and developer experience consulting for scaleups, clients, contact.
+- [Pricing](https://stefanmiko.com/pricing/): $100/hour consulting hours; documentation audits, migrations and retainers quoted per project or engagement.
 - [How I got here](https://stefanmiko.com/w/whatsacareer/): the longer story from engineering to documentation.
 - [Posts](https://stefanmiko.com/w/): writing on documentation, engineering and other things.
 - [Full site text](https://stefanmiko.com/llms-full.txt): llms-full.txt with the home, work, software and post text in one file.

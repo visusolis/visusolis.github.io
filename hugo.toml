@@ -1,4 +1,5 @@
 baseURL = 'https://stefanmiko.com/'
+uglyURLs = true
 languageCode = 'en-us'
 title = 'stefan miko'
 theme = "hugo-bearcub"
@@ -26,26 +27,39 @@ enableRobotsTXT = true
   [outputFormats.RSS]
     mediatype = "application/rss"
     baseName = "feed"
-    
+    noUgly = true
+  [outputFormats.HTML]
+    noUgly = true
+
 [outputs]
-  home = ["HTML", "RSS", "blog", "tech", "fiction", "llmsfull"]
+  home = ["HTML", "RSS", "blog", "tech", "fiction", "llmsfull", "markDown"]
+  page = ["HTML", "markDown"]
 
 # Split feeds: /blog.xml, /tech.xml, /fiction.xml
 [outputFormats.blog]
   mediatype = "application/rss"
   baseName = "blog"
+  noUgly = true
 [outputFormats.tech]
   mediatype = "application/rss"
   baseName = "tech"
+  noUgly = true
 [outputFormats.fiction]
   mediatype = "application/rss"
   baseName = "fiction"
+  noUgly = true
+
+[outputFormats.markDown]
+  mediaType = "text/markdown"
+  isPlainText = true
+  noUgly = false
 
 [outputFormats.llmsfull]
   mediaType = "text/plain"
   baseName = "llms-full"
   isPlainText = true
   notAlternative = true
+  noUgly = true
 
 # Setup syntax highlighting without inline styles. For more information about
 # why you'd want to avoid inline styles, see

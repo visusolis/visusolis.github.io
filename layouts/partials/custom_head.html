@@ -1,5 +1,8 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="alternate" type="text/plain" title="LLM-readable summary" href="{{ "llms.txt" | absURL }}">
+{{- with .OutputFormats.Get "markDown" }}
+<link rel="alternate" type="text/markdown" title="{{ $.Title }} (Markdown)" href="{{ .Permalink }}">
+{{- end }}
 {{- $base := "https://stefanmiko.com" -}}
 {{- $personId := printf "%s/#person" $base -}}
 {{- $orgId := printf "%s/#visusolis" $base -}}
@@ -57,7 +60,7 @@
     "keywords" (delimit (.Params.tags | default slice) ", ")
   ) -}}
 {{- end -}}
-{{- if eq .RelPermalink "/work/" -}}
+{{- if or (eq .RelPermalink "/work/") (eq .RelPermalink "/pricing/") -}}
   {{- $graph = $graph | append (dict
     "@type" "Service"
     "@id" (printf "%s/work/#service" $base)
@@ -72,12 +75,15 @@
       "@type" "OfferCatalog"
       "name" "Engagements"
       "itemListElement" (slice
-        (dict "@type" "Offer" "name" "Documentation audit" "description" "Support tickets, broken links, OpenAPI diff and quickstart review, delivered as a prioritised fix list. One to two weeks, fixed price.")
+        (dict "@type" "Offer" "name" "Documentation audit" "description" "Support tickets, broken links, OpenAPI diff and quickstart review, delivered as a prioritised fix list. One to two weeks, quoted per project.")
         (dict "@type" "Offer" "name" "Documentation migration" "description" "Platform move to Mintlify with URL map, redirects, anchor preservation and side-by-side cutover. Three to six weeks, quoted per project.")
         (dict "@type" "Offer" "name" "Documentation retainer" "description" "I own a product area, write with your engineers and keep the reference in sync with releases. Mostly automated drift checks against the OpenAPI spec and shipped changes, with customer feedback in the loop (failed searches, repeated support questions, invalid API payloads). Monthly retainer.")
         (dict "@type" "Offer" "name" "Engineering expertise" "description" "Hands-on engineering for developer products: backend, infrastructure, internal APIs and CLI tooling. Scoped per project.")
         (dict "@type" "Offer" "name" "Product ownership" "description" "Own a product area end to end: scope, requirements, prioritisation and delivery alongside your engineering team. Scoped per engagement.")
         (dict "@type" "Offer" "name" "Developer experience" "description" "Developer experience for your users and engineering team: API ergonomics, tooling, docs-as-code workflows and CI checks. Scoped per project.")
+        (dict "@type" "Offer" "name" "Engineering expertise" "description" "Hands-on engineering for developer products: backend, infrastructure, internal APIs and CLI tooling. Billed at $100 per hour." "price" "100" "priceCurrency" "USD")
+        (dict "@type" "Offer" "name" "Product ownership" "description" "Own a product area end to end: scope, requirements, prioritisation and delivery alongside your engineering team. Billed at $100 per hour." "price" "100" "priceCurrency" "USD")
+        (dict "@type" "Offer" "name" "Developer experience" "description" "Developer experience for your users and engineering team: API ergonomics, tooling, docs-as-code workflows and CI checks. Billed at $100 per hour." "price" "100" "priceCurrency" "USD")
       )
     )
   ) -}}
@@ -520,6 +526,46 @@ ul.blog-posts li i { font-style: normal !important; font-size: 0.62em !important
   ul.blog-posts li > span { display: block !important; margin-top: 0.15rem; }
   ul.blog-posts li > span a.cat-tag { margin-left: 0; }
   ul.blog-posts li i { margin-left: 0.5rem; white-space: nowrap; }
+}
+
+/* article tables */
+.e-content table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+  margin: 2rem 0 1.5rem;
+  font-size: 0.78em;
+  line-height: 1.5;
+}
+.e-content th {
+  padding: 0 0.9em 0.55em 0;
+  border: 0;
+  border-bottom: 1px solid rgba(215,223,224,0.3);
+  color: #8EA2A4;
+  font-size: 0.82em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-align: left;
+  vertical-align: bottom;
+}
+.e-content td {
+  padding: 0.8em 0.9em 0.8em 0;
+  border: 0;
+  border-bottom: 1px solid rgba(215,223,224,0.12);
+  color: #BECACC;
+  text-align: left;
+  vertical-align: top;
+}
+.e-content td:first-child {
+  color: #D7DFE0;
+}
+.e-content tbody tr:last-child td {
+  border-bottom: 0;
+}
+@media (max-width: 600px) {
+  .e-content table { font-size: 0.82em; }
+  .e-content th,
+  .e-content td { padding-right: 0.5em; }
 }
 
 hr { display: none !important; }

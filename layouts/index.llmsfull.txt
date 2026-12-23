@@ -18,6 +18,12 @@ Last built: {{ now.Format "2006-01-02" }}
 URL: {{ .Permalink }}
 {{ .Content | replaceRE "</t[dh]>" " | " | replaceRE "</tr>" "\n" | replaceRE "</p>" "\n\n" | replaceRE "</h[1-6]>" "\n\n" | replaceRE $strip "" | htmlUnescape | replaceRE " \\| \\n" "\n" | replaceRE "(?m)^[ \t]+" "" | replaceRE "\n{3,}" "\n\n" | replaceRE $trim "" }}
 {{ end -}}
+{{ with site.GetPage "/pricing" -}}
+## Pricing
+
+URL: {{ .Permalink }}
+{{ .Content | replaceRE "</t[dh]>" " | " | replaceRE "</tr>" "\n" | replaceRE "</p>" "\n\n" | replaceRE "</h[1-6]>" "\n\n" | replaceRE $strip "" | htmlUnescape | replaceRE " \\| \\n" "\n" | replaceRE "(?m)^[ \t]+" "" | replaceRE "\n{3,}" "\n\n" | replaceRE $trim "" }}
+{{ end -}}
 {{ with site.GetPage "/apps" -}}
 ## Software
 
