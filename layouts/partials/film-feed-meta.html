@@ -1,0 +1,7 @@
+{{- $sources := partial "film-sources.html" . -}}
+{{- $ratingValue := partial "film-rating-value.html" . -}}
+{{- with .Params.rating }}<data class="p-rating" value="{{ $ratingValue }}">{{ . }}</data>{{ end }}
+<time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time>
+{{- with $sources }} <span class="film-watch-of">{{ . | safeHTML }}</span>{{- else -}}
+  {{- with .Params.externalUrl }} <a class="u-watch-of" href="{{ . }}" target="_blank" rel="noopener">letterboxd</a>{{- end -}}
+{{- end -}}

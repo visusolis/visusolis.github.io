@@ -2,6 +2,8 @@
 title: 'Primetime by Lance Oppenheim (2026)'
 date: 2026-09-25T00:07:47+12:00
 externalUrl: "https://letterboxd.com/ebua/film/primetime-2026/"
+tmdbUrl: "https://www.themoviedb.org/movie/1375441"
+wikipediaUrl: "https://en.wikipedia.org/wiki/Primetime_(film)"
 image: "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-600-0-900-crop.jpg?v=41640d6988"
 thumb: "/thumbs/films/primetime-2026.webp"
 rating: '★★★★'

@@ -1,0 +1,9 @@
+{{- /* MAIN RSS feed */ -}}
+{{- $pages := slice }}
+{{- if $.IsHome }}
+{{- $pages = where site.RegularPages "Params.rss_exclude" "!=" true }}
+{{- $pages = where $pages "Section" "in" (slice "w" "photos" "films") }}
+{{- else }}
+{{- $pages = where $.Pages "Params.rss_exclude" "!=" true }}
+{{- end }}
+{{- partial "feed.html" (dict "page" . "pages" $pages) -}}

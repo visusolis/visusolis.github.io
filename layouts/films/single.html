@@ -13,24 +13,31 @@
 .entry-source { font-size: 0.65em; color: #8EA2A4; margin-top: 2rem; }
 </style>
 
-<h1>{{ .Title }}</h1>
+<article class="h-entry">
+<h1 class="p-name">{{ .Title }}</h1>
 
 {{ with .Params.image }}
 <img class="entry-image" src="{{ . }}" alt="{{ $.Title }}">
 {{ end }}
 
+{{- $ratingValue := partial "film-rating-value.html" . -}}
 {{ with .Params.rating }}
-<p class="entry-rating">{{ . }}</p>
+<p class="entry-rating"><data class="p-rating" value="{{ $ratingValue }}">{{ . }}</data></p>
 {{ end }}
 
-<p class="entry-meta">{{ .Date.Format "January 2006" }}</p>
+<p class="entry-meta"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2006" }}</time></p>
 
-<content>{{ .Content }}</content>
+<content class="e-content">{{ .Content }}</content>
 
-{{ with .Params.externalUrl }}
-<p class="entry-source"><a href="{{ . }}" target="_blank" rel="noopener">→ letterboxd</a></p>
-{{ end }}
+{{- $sources := partial "film-sources.html" . -}}
+{{- if or $sources .Params.externalUrl }}
+<p class="entry-source">external sources → {{ with $sources }}{{ . | safeHTML }}{{ end }}{{ with .Params.externalUrl }}{{ if $sources }} · {{ end }}<a{{ if not $sources }} class="u-watch-of"{{ end }} href="{{ . }}" target="_blank" rel="noopener">letterboxd</a>{{ end }}</p>
+{{- end }}
+
+<a class="u-url" href="{{ .Permalink }}" style="display:none">{{ .Permalink }}</a>
+<a class="p-author h-card" href="https://stefanmiko.com" style="display:none">Stefan Mikolajczyk</a>
 
 {{ partial "entry-nav.html" . }}
+</article>
 
 {{ end }}

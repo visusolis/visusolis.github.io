@@ -2,6 +2,8 @@
 title: 'Lady Bird by Greta Gerwig (2017)'
 date: 2026-07-26T01:17:48+12:00
 externalUrl: "https://letterboxd.com/ebua/film/lady-bird/"
+tmdbUrl: "https://www.themoviedb.org/movie/391713"
+wikipediaUrl: "https://en.wikipedia.org/wiki/Lady_Bird_(film)"
 image: "https://a.ltrbxd.com/resized/film-poster/3/2/6/2/7/9/326279-lady-bird-0-600-0-900-crop.jpg?v=754ff28eb4"
 thumb: "/thumbs/films/lady-bird.webp"
 rating: '★★½'

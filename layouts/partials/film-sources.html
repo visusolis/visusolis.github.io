@@ -1,0 +1,7 @@
+{{- /* Renders the film's identity links (TMDB, Wikipedia) as u-watch-of. */ -}}
+{{- $links := slice -}}
+{{- with .Params.tmdbUrl -}}{{- $links = $links | append (dict "url" . "label" "tmdb") -}}{{- end -}}
+{{- with .Params.wikipediaUrl -}}{{- $links = $links | append (dict "url" . "label" "wikipedia") -}}{{- end -}}
+{{- range $i, $link := $links -}}
+  {{- if $i }} · {{ end -}}<a class="u-watch-of" href="{{ $link.url }}" target="_blank" rel="noopener">{{ $link.label }}</a>
+{{- end -}}

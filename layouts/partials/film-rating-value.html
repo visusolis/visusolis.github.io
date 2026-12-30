@@ -1,0 +1,6 @@
+{{- $rating := .Params.rating | default "" -}}
+{{- if $rating -}}
+  {{- $full := len (findRE "★" $rating) -}}
+  {{- $half := cond (in $rating "½") 0.5 0.0 -}}
+  {{- printf "%g" (add $full $half) -}}
+{{- end -}}

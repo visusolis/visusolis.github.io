@@ -3,7 +3,7 @@
 {{- if or $.IsHome $.IsSection }}
 {{- $pages = where site.RegularPages "Params.rss_exclude" "!=" true }}
 {{- if $.IsHome }}
-{{- $pages = where $pages "Section" "in" (slice "w" "photos") }}
+{{- $pages = where $pages "Section" "in" (slice "w" "photos" "films") }}
 {{- end }}
 {{- else }}
 {{- $pages = $.Pages }}

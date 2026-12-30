@@ -149,7 +149,14 @@
         <div class="review-text">
           <h1>{{ .Title }}</h1>
           <content>{{ .Content }}</content>
-          {{ with .Params.externalUrl }}<p class="review-footer"><a href="{{ . }}" target="_blank" rel="noopener">external source →</a></p>{{ end }}
+          {{- if eq .Section "films" -}}
+            {{- $sources := partial "film-sources.html" . -}}
+            {{- if or $sources .Params.externalUrl }}
+            <p class="review-footer">external sources → {{ with $sources }}{{ . | safeHTML }}{{ end }}{{ with .Params.externalUrl }}{{ if $sources }} · {{ end }}<a href="{{ . }}" target="_blank" rel="noopener">letterboxd</a>{{ end }}</p>
+            {{- end -}}
+          {{- else -}}
+            {{ with .Params.externalUrl }}<p class="review-footer"><a href="{{ . }}" target="_blank" rel="noopener">external source →</a></p>{{ end }}
+          {{- end -}}
         </div>
       </div>
     </div>
