@@ -78,6 +78,12 @@ def main():
     if CACHE_FILE.exists():
         cache = json.loads(CACHE_FILE.read_text())
 
+    existing_links = set()
+    for path in CONTENT_DIR.glob("*.md"):
+        m = re.search(r'^externalUrl:\s*"([^"]+)"', path.read_text(), re.MULTILINE)
+        if m:
+            existing_links.add(m.group(1))
+
     req = urllib.request.Request(
         RSS_URL,
         headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"},
@@ -90,8 +96,9 @@ def main():
     new_count = 0
     for item in root.findall(".//item"):
         link = item.findtext("link", "").strip()
-        if "/list/" in link:
+        if "/list/" in link or link in existing_links:
             continue
+        existing_links.add(link)
         slug = slug_from_url(link)
         out_path = CONTENT_DIR / f"{slug}.md"
 
