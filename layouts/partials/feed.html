@@ -67,17 +67,11 @@
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       {{- with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
       <guid>{{ .Permalink }}</guid>
-      {{- if eq .Section "films" -}}
-        {{- $meta := partial "film-feed-meta.html" . -}}
-        {{- $description := printf `<div class="h-entry"><a class="p-name u-url" href="%s">%s</a> %s %s</div>` .Permalink (.Title | htmlEscape) $meta .Summary -}}
-        <description>{{ $description | transform.XMLEscape | safeHTML }}</description>
-      {{- else -}}
-        <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
-      {{- end }}
+      <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
       {{- with .Params.image }}
       <media:content url="{{ . }}" medium="image" />
       {{- end }}
-      <content:encoded>{{ `<![CDATA[` | safeHTML }}{{ if eq .Section "films" }}{{ partial "film-feed-entry.html" . | safeHTML }}{{ else }}{{ with .Params.image }}<img src="{{ . }}" style="max-width:100%"><br>{{ end }}{{ range .Params.images }}<img src="{{ absURL . }}" style="max-width:100%"><br>{{ end }}{{ .Content | safeHTML }}{{ end }}{{ `]]>` | safeHTML }}</content:encoded>
+      <content:encoded>{{ `<![CDATA[` | safeHTML }}{{ with .Params.image }}<img src="{{ . }}" style="max-width:100%"><br>{{ end }}{{ range .Params.images }}<img src="{{ absURL . }}" style="max-width:100%"><br>{{ end }}{{ .Content | safeHTML }}{{ `]]>` | safeHTML }}</content:encoded>
     </item>
     {{- end }}
   </channel>

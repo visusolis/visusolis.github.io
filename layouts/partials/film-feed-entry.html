@@ -1,6 +1,0 @@
-<article class="h-entry">
-  <h2 class="p-name"><a class="u-url" href="{{ .Permalink }}">{{ .Title }}</a></h2>
-  {{ partial "film-feed-meta.html" . | safeHTML }}
-  {{ with .Params.image }}<img src="{{ . }}" style="max-width:100%"><br>{{ end }}
-  <div class="e-content">{{ .Content }}</div>
-</article>
