@@ -7,14 +7,15 @@ rss_exclude = true
 +++
 
 [tend](https://github.com/snmkl/tend)
-menu bar time tracker. entries save to Apple Calendar — no dock icon, no accounts, no cloud. per-project hourly rates, 30-min billing rounding, CSV export.
+I use tend every day to manage my work, my personal tasks, do my billing and more. It uses calendars as a backend for storing everything. It's highly personal, but might be useful to someone else. There's a tmux hook I haven't released yet with it also.
 
 [breathe](https://github.com/snmkl/breathe)
-menu bar breathing guide. animated circle, 4-7-8 pattern. optional chime every 15 minutes so you remember to look up.
+A cute menu-bar animation. I use it to remember to slow down.
+
 
 [ricoh.app](https://github.com/snmkl/ricoh.app)
-browse and download photos from a Ricoh GR IIIx over Wi-Fi. talks directly to the camera's HTTP server — no phone app, no proxy, no dependencies.
+browse and download photos from a Ricoh GR IIIx over Wi-Fi.  talks directly to the camera's HTTP server. It's painfully slow for RAW stuff, but sometimes useful in a pinch.
 
 [crosspoint-clippings-sync](https://github.com/snmkl/crosspoint-clippings-sync)
-converts Obsidian markdown clippings to EPUB and syncs them to a CrossPoint e-reader over the LAN. only processes changed files, silent if the device is offline.
+converts Obsidian markdown clippings to EPUB and syncs them to a CrossPoint e-reader over the LAN. I'm less of an obsidian clippings fan lately, but it worked surprisingly well. 
 
